@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 public class VehicleService {
 	private final VehicleRepo vehicleRepository;
 
-	@EventListener(ApplicationReadyEvent.class)
+//	@EventListener(ApplicationReadyEvent.class)
 	public void saveVehicle(){
 		VehicleDetail as34 = VehicleDetail.builder()
 				.regNumber("AS34")
