@@ -10,14 +10,33 @@ import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
 @Component
 public class JwtService {
 	private static final String SECRET = "a4a106c8d34a8eedcda980b26fe7ea23feb2e602b01ab553a4ae92e69771a5d1";
-	public String extractUsername(String token){
+
+	public String generateToken(UserDetails userDetails) {
+		return Jwts.builder()
+				.setSubject(userDetails.getUsername())
+				.setIssuedAt(new Date(System.currentTimeMillis()))
+				.setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 1))
+				.signWith(getSignKey(), SignatureAlgorithm.HS256)
+				.compact();
+	}
+
+	public String generateRefreshToken(Map<String, Object> extraClaims, UserDetails userDetails) {
+		return Jwts.builder()
+				.setClaims(extraClaims)
+				.setSubject(userDetails.getUsername())
+				.setIssuedAt(new Date(System.currentTimeMillis()))
+				.setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 24))
+				.signWith(getSignKey(), SignatureAlgorithm.HS256)
+				.compact();
+	}
+
+	public String extractUsername(String token) {
 		return extractClaim(token, Claims::getSubject);
 	}
 
@@ -48,22 +67,8 @@ public class JwtService {
 		return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
 	}
 
-	public String generateToken(String userName){
-		Map<String, Object> claims = new HashMap<>();
-		return createToken(claims, userName);
-	}
-
-	private String createToken(Map<String, Object> claims, String userName) {
-		return Jwts.builder()
-				.setClaims(claims)
-				.setSubject(userName)
-				.setIssuedAt(new Date(System.currentTimeMillis()))
-				.setExpiration(new Date(System.currentTimeMillis()+1000*60*30))
-				.signWith(getSignKey(), SignatureAlgorithm.HS256).compact();
-	}
 	private Key getSignKey() {
-		byte[] keyBytes= Decoders.BASE64.decode(SECRET);
-
+		byte[] keyBytes = Decoders.BASE64.decode(SECRET);
 		return Keys.hmacShaKeyFor(keyBytes);
 	}
 }

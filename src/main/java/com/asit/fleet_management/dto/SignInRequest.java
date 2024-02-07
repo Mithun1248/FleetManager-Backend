@@ -3,7 +3,7 @@ package com.asit.fleet_management.dto;
 import lombok.Data;
 
 @Data
-public class AuthRequest {
-	private String username;
+public class SignInRequest {
+	private String email;
 	private String password;
 }
