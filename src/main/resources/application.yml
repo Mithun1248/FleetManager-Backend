@@ -1,8 +1,3 @@
-keycloak:
-  admin:
-    server-url: http://localhost:8080/
-    realm: springboot
-    client-id: springboot
 security:
   oauth2:
     resource-server:

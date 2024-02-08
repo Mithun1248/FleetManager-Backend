@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Entity
 @Data
@@ -21,11 +22,15 @@ public class User implements UserDetails {
 	private String lastName;
 	private String email;
 	private String password;
-	private Role roles;
+
+	@Convert(converter = EnumConvertor.class)
+	private List<Role> roles;
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return List.of((new SimpleGrantedAuthority(roles.name())));
+		return roles.stream()
+				.map(role -> new SimpleGrantedAuthority(role.name()))
+				.toList();
 	}
 
 	@Override

@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,7 +31,7 @@ public class AuthenticationService {
 		user.setEmail(request.getEmail());
 		user.setFirstName(request.getFirstName());
 		user.setLastName(request.getLastName());
-		user.setRoles(Role.USER);
+		user.setRoles(List.of(Role.USER));
 		user.setPassword(passwordEncoder.encode(request.getPassword()));
 
 		return userRepository.save(user);

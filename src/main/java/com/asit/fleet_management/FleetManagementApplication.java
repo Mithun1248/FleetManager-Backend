@@ -9,7 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-import java.util.Optional;
+import java.util.List;
 
 @SpringBootApplication
 public class FleetManagementApplication implements CommandLineRunner {
@@ -23,15 +23,12 @@ public class FleetManagementApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		Optional<User> user = userRepository.findByRoles(Role.ADMIN);
-		if (user.isEmpty()) {
 			User admin = new User();
 			admin.setFirstName("admin");
 			admin.setLastName("admin");
 			admin.setEmail("admin@gmail.com");
-			admin.setRoles(Role.ADMIN);
+			admin.setRoles(List.of(Role.ADMIN));
 			admin.setPassword(new BCryptPasswordEncoder().encode("admin"));
 			userRepository.save(admin);
-		}
 	}
 }
