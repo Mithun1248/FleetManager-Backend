@@ -1,8 +1,8 @@
 package com.asit.fleet_management;
 
 import com.asit.fleet_management.security.Role;
-import com.asit.fleet_management.security.User;
-import com.asit.fleet_management.security.UserRepository;
+import com.asit.fleet_management.model.User;
+import com.asit.fleet_management.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -23,6 +23,8 @@ public class FleetManagementApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
+		List<User> users = userRepository.findAll();
+		if(users.isEmpty()) {
 			User admin = new User();
 			admin.setFirstName("admin");
 			admin.setLastName("admin");
@@ -30,5 +32,6 @@ public class FleetManagementApplication implements CommandLineRunner {
 			admin.setRoles(List.of(Role.ADMIN));
 			admin.setPassword(new BCryptPasswordEncoder().encode("admin"));
 			userRepository.save(admin);
+		}
 	}
 }
