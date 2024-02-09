@@ -1,5 +1,6 @@
 package com.asit.fleet_management.security;
 
+import com.asit.fleet_management.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

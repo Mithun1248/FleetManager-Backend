@@ -4,7 +4,7 @@ import com.asit.fleet_management.dto.JwtAuthenticationResponse;
 import com.asit.fleet_management.dto.RefreshTokenRequest;
 import com.asit.fleet_management.dto.SignInRequest;
 import com.asit.fleet_management.dto.SignUpRequest;
-import com.asit.fleet_management.security.User;
+import com.asit.fleet_management.model.User;
 import com.asit.fleet_management.service.AuthenticationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
