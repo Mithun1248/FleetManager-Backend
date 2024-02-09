@@ -31,6 +31,11 @@ public class SecurityConfig {
 						.requestMatchers("/api/v1/auth/**").permitAll()
 						.requestMatchers("/api/v1/admin").hasAnyAuthority(Role.ADMIN.name())
 						.requestMatchers("/api/v1/user").hasAnyAuthority(Role.USER.name())
+						.requestMatchers(
+								r -> r.getRequestURI()
+										.contains("swagger")).permitAll()
+						.requestMatchers(r -> r.getRequestURI()
+								.contains("api-docs")).permitAll()
 						.anyRequest().authenticated())
 				.sessionManagement(sessionMangement -> sessionMangement
 						.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
