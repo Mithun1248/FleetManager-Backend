@@ -8,7 +8,7 @@ import java.util.Set;
 @UtilityClass
 public class AuthUtil {
 
-    private static volatile Set<String> userLogStatus = new HashSet<>();
+    private static Set<String> userLogStatus = new HashSet<>();
 
     public boolean checkUser(String email){
         return userLogStatus.contains(email);
