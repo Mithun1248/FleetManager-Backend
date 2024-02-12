@@ -1,5 +1,6 @@
 package com.asit.fleet_management.security;
 
+import com.asit.fleet_management.util.AuthUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,7 +35,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 		jwt = authHeader.substring(7);
 		userEmail = jwtService.extractUsername(jwt);
 
-		if (!StringUtils.isEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
+		if (!StringUtils.isEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null && AuthUtil.checkUser(userEmail)) {
 			UserDetails userDetails = userService.loadUserByUsername(userEmail);
 			if (Boolean.TRUE.equals(jwtService.validateToken(jwt, userDetails))) {
 				SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
