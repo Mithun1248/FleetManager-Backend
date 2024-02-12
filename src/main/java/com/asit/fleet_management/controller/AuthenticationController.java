@@ -5,13 +5,11 @@ import com.asit.fleet_management.dto.RefreshTokenRequest;
 import com.asit.fleet_management.dto.SignInRequest;
 import com.asit.fleet_management.dto.SignUpRequest;
 import com.asit.fleet_management.model.User;
+import com.asit.fleet_management.security.SecurityConfig;
 import com.asit.fleet_management.service.AuthenticationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -32,5 +30,14 @@ public class AuthenticationController {
 	@PostMapping("/refresh")
 	public ResponseEntity<JwtAuthenticationResponse> refresh(@RequestBody RefreshTokenRequest request) {
 		return ResponseEntity.ok(authenticationService.refreshToken(request));
+	}
+
+	@PostMapping("/sign-out")
+	public ResponseEntity<String> logout(@RequestParam String email){
+		if(!SecurityConfig.checkUser(email)){
+			return ResponseEntity.status(400).body("User not logged in!");
+		}
+		SecurityConfig.removeUser(email);
+		return ResponseEntity.ok("User logged out!");
 	}
 }

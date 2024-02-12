@@ -8,9 +8,12 @@ import com.asit.fleet_management.security.JwtService;
 import com.asit.fleet_management.security.Role;
 import com.asit.fleet_management.model.User;
 import com.asit.fleet_management.repository.UserRepository;
+import com.asit.fleet_management.security.SecurityConfig;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -46,7 +49,7 @@ public class AuthenticationService {
 		JwtAuthenticationResponse jwtAuthenticationResponse = new JwtAuthenticationResponse();
 		jwtAuthenticationResponse.setToken(jwt);
 		jwtAuthenticationResponse.setRefreshToken(refreshToken);
-
+		SecurityConfig.addUser(user.getEmail());
 		return jwtAuthenticationResponse;
 	}
 

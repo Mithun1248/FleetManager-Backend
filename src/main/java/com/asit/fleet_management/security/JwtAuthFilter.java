@@ -6,7 +6,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -34,7 +36,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 		jwt = authHeader.substring(7);
 		userEmail = jwtService.extractUsername(jwt);
 
-		if (!StringUtils.isEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
+		if (!StringUtils.isEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null && SecurityConfig.checkUser(userEmail)) {
 			UserDetails userDetails = userService.loadUserByUsername(userEmail);
 			if (Boolean.TRUE.equals(jwtService.validateToken(jwt, userDetails))) {
 				SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
