@@ -1,19 +1,14 @@
 package com.asit.fleet_management.service;
 
-import com.asit.fleet_management.dto.JwtAuthenticationResponse;
-import com.asit.fleet_management.dto.RefreshTokenRequest;
-import com.asit.fleet_management.dto.SignInRequest;
-import com.asit.fleet_management.dto.SignUpRequest;
-import com.asit.fleet_management.security.JwtService;
-import com.asit.fleet_management.security.Role;
+import com.asit.fleet_management.dto.*;
 import com.asit.fleet_management.model.User;
 import com.asit.fleet_management.repository.UserRepository;
-import com.asit.fleet_management.security.SecurityConfig;
+import com.asit.fleet_management.security.JwtService;
+import com.asit.fleet_management.security.Role;
+import com.asit.fleet_management.util.AuthUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -29,15 +24,16 @@ public class AuthenticationService {
 	private final AuthenticationManager authenticationManager;
 	private final JwtService jwtService;
 
-	public User signUp(SignUpRequest request) {
+	public SignUpResponse signUp(SignUpRequest request) {
 		User user = new User();
 		user.setEmail(request.getEmail());
 		user.setFirstName(request.getFirstName());
 		user.setLastName(request.getLastName());
 		user.setRoles(List.of(Role.USER));
 		user.setPassword(passwordEncoder.encode(request.getPassword()));
-
-		return userRepository.save(user);
+		User savedUser = userRepository.save(user);
+		return SignUpResponse.builder().email(savedUser.getEmail())
+				.name(savedUser.getFirstName()).build();
 	}
 
 	public JwtAuthenticationResponse signIn(SignInRequest request) {
@@ -49,7 +45,7 @@ public class AuthenticationService {
 		JwtAuthenticationResponse jwtAuthenticationResponse = new JwtAuthenticationResponse();
 		jwtAuthenticationResponse.setToken(jwt);
 		jwtAuthenticationResponse.setRefreshToken(refreshToken);
-		SecurityConfig.addUser(user.getEmail());
+		AuthUtil.addUser(user.getEmail());
 		return jwtAuthenticationResponse;
 	}
 
