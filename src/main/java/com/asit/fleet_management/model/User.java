@@ -3,6 +3,7 @@ package com.asit.fleet_management.model;
 import com.asit.fleet_management.security.EnumConvertor;
 import com.asit.fleet_management.security.Role;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

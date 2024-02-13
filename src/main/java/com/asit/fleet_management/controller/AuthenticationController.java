@@ -1,9 +1,12 @@
 package com.asit.fleet_management.controller;
 
 import com.asit.fleet_management.dto.*;
+import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.service.AuthenticationService;
 import com.asit.fleet_management.util.AuthUtil;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,7 +17,7 @@ public class AuthenticationController {
     private final AuthenticationService authenticationService;
 
     @PostMapping("/sign-up")
-    public ResponseEntity<SignUpResponse> signUp(@RequestBody SignUpRequest request) {
+    public ResponseEntity<SignUpResponse> signUp(@Valid @RequestBody SignUpRequest request) {
         return ResponseEntity.ok(authenticationService.signUp(request));
     }
 
@@ -29,9 +32,9 @@ public class AuthenticationController {
     }
 
     @PostMapping("/sign-out")
-    public ResponseEntity<String> logout(@RequestParam String email) {
+    public ResponseEntity<String> logout(@RequestParam String email) throws AuthenticationException {
         if (!AuthUtil.checkUser(email)) {
-            return ResponseEntity.status(400).body("User not logged in!");
+            throw new AuthenticationException(HttpStatus.BAD_REQUEST,"User not logged!");
         }
         AuthUtil.removeUser(email);
         return ResponseEntity.ok("User logged out!");
