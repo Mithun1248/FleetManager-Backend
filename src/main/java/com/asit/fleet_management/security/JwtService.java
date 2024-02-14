@@ -1,5 +1,6 @@
 package com.asit.fleet_management.security;
 
+import com.asit.fleet_management.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -9,8 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
-import java.util.Date;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 
 @Component
@@ -18,7 +18,16 @@ public class JwtService {
 	private static final String SECRET = "a4a106c8d34a8eedcda980b26fe7ea23feb2e602b01ab553a4ae92e69771a5d1";
 
 	public String generateToken(UserDetails userDetails) {
+		User user = (User) userDetails;
+		Set<String> userRoles = new HashSet<>();
+		Map<String ,Object> claims = new HashMap<>();
+		for(Role role:user.getRoles()){
+			userRoles.add(role.name());
+		}
+		claims.put("roles",userRoles.toArray());
+		claims.put("name",user.getFirstName());
 		return Jwts.builder()
+				.setClaims(claims)
 				.setSubject(userDetails.getUsername())
 				.setIssuedAt(new Date(System.currentTimeMillis()))
 				.setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
