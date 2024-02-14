@@ -39,4 +39,17 @@ public class AuthenticationController {
         AuthUtil.removeUser(email);
         return ResponseEntity.ok("User logged out!");
     }
+
+    @GetMapping("/forgotPassword")
+    public ResponseEntity<Integer> getOtp(@RequestParam String email){
+        Integer rn = AuthUtil.addUserOtp(email);
+        return ResponseEntity.ok(rn);
+    }
+
+    @PostMapping("/forgotPassword")
+    public ResponseEntity<String> checkOtp(@RequestParam String email,@RequestParam Integer otp){
+        if(AuthUtil.getUserOtp(email).equals(otp))
+            return ResponseEntity.ok("Otp verified");
+        return ResponseEntity.status(403).body("Otp not valid or Otp doesn't exist!");
+    }
 }
