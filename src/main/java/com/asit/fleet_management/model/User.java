@@ -32,6 +32,9 @@ public class User implements UserDetails {
 	@Convert(converter = EnumConvertor.class)
 	private List<Role> roles;
 
+	@OneToOne(mappedBy = "user")
+	private UserDetail userDetail;
+
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		return roles.stream()
