@@ -1,5 +1,6 @@
 package com.asit.fleet_management.exception;
 
+import io.jsonwebtoken.ExpiredJwtException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,5 +33,15 @@ public class UserControlerAdvice {
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<String> badCredentials(BadCredentialsException ex){
         return ResponseEntity.status(401).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(ExpiredJwtException.class)
+    public ResponseEntity<String> jwtExpired(ExpiredJwtException ex){
+        return ResponseEntity.status(403).body("Jwt token expired!");
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> anyException(Exception ex){
+        return ResponseEntity.status(400).body("Any other exception");
     }
 }

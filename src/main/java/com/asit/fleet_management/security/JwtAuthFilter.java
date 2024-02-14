@@ -1,6 +1,7 @@
 package com.asit.fleet_management.security;
 
 import com.asit.fleet_management.util.AuthUtil;
+import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 
 @Component
 @RequiredArgsConstructor
@@ -27,13 +29,21 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 		final String authHeader = request.getHeader("Authorization");
 		final String jwt;
-		final String userEmail;
+		String userEmail = null;
 		if (StringUtils.isEmpty(authHeader) || !StringUtils.startsWith(authHeader, "Bearer ")) {
 			filterChain.doFilter(request, response);
 			return;
 		}
 		jwt = authHeader.substring(7);
-		userEmail = jwtService.extractUsername(jwt);
+		try {
+			userEmail = jwtService.extractUsername(jwt);
+		}catch (ExpiredJwtException ex){
+			response.setStatus(403);
+			PrintWriter writer = response.getWriter();
+			writer.print("Jwt token expired!");
+			writer.flush();
+			return;
+		}
 
 		if (!StringUtils.isEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null && AuthUtil.checkUser(userEmail)) {
 			UserDetails userDetails = userService.loadUserByUsername(userEmail);

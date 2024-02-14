@@ -29,6 +29,7 @@ public class SecurityConfig {
 				.authorizeHttpRequests(request -> request
 						.requestMatchers("/api/v1/admin/**").hasAnyAuthority(Role.ADMIN.name())
 						.requestMatchers("/api/v1/user/**").hasAnyAuthority(Role.USER.name())
+						.requestMatchers("/api/v1/auth/sign-out").authenticated()
 						.requestMatchers(
 								r -> r.getRequestURI()
 										.contains("swagger")).permitAll()
