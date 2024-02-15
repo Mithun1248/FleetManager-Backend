@@ -43,4 +43,16 @@ public class UserDetailService {
                 ,"User details doesn't exists"));
         return userDetail.getProfileImage();
     }
+
+    public UserDetailDto updateUserDetails(UserDetailDto userDetail) {
+        UserDetail user = userDetailRepo.findByUser(userDetail.getEmail())
+                .orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
+        user.setAddress(userDetail.getAddress());
+        user.setPhNo(userDetail.getPhNo());
+        user.getUser().setEmail(userDetail.getEmail());
+        user.getUser().setFirstName(userDetail.getFirstName());
+        user.getUser().setLastName(userDetail.getLastName());
+        userDetailRepo.save(user);
+        return new UserDetailDto(user);
+    }
 }

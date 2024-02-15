@@ -25,7 +25,7 @@ public class JwtService {
 			userRoles.add(role.name());
 		}
 		claims.put("roles",userRoles.toArray());
-		claims.put("name",user.getFirstName());
+		claims.put("name",user.getFirstName()+" "+user.getLastName());
 		return Jwts.builder()
 				.setClaims(claims)
 				.setSubject(userDetails.getUsername())

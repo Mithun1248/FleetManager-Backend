@@ -27,4 +27,9 @@ public class UserDetailsController {
     public ResponseEntity<byte[]> getProfile(@RequestParam String email){
         return ResponseEntity.ok(userDetailService.getProfileImage(email));
     }
+
+    @PostMapping(value = "/updateUser")
+    public ResponseEntity<UserDetailDto> updateUserDetails(@RequestBody UserDetailDto userDetailDto){
+        return ResponseEntity.ok(userDetailService.updateUserDetails(userDetailDto));
+    }
 }
