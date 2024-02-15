@@ -25,7 +25,8 @@ public class UserDetailsController {
 
     @GetMapping(value = "/image",produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> getProfile(@RequestParam String email){
-        return ResponseEntity.ok(userDetailService.getProfileImage(email));
+        return ResponseEntity
+                .ok(userDetailService.getProfileImage(email));
     }
 
     @PostMapping(value = "/updateUser")

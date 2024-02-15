@@ -33,6 +33,7 @@ public class UserDetailService {
                     return userDetailRepo.save(userDetail1);
                 });
         userDetail.setProfileImage(image);
+        userDetailRepo.save(userDetail);
 
         return new UserDetailDto(userDetail);
     }
