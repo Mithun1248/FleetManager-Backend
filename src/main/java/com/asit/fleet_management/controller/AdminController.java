@@ -2,8 +2,11 @@ package com.asit.fleet_management.controller;
 
 import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.model.User;
+import com.asit.fleet_management.model.UserDetail;
+import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,11 +23,13 @@ public class AdminController {
 
 	private final UserRepository userRepository;
 
-	@DeleteMapping("/user")
-	public ResponseEntity<String> deleteUser(@RequestParam String email){
-		User user = userRepository.findByEmail(email)
-				.orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not exists"));
-		return ResponseEntity.ok("User saved");
+	private final UserDetailRepo userDetailRepo;
 
+	@DeleteMapping("/user")
+	@Transactional
+	public ResponseEntity<String> deleteUser(@RequestParam String email){
+		userRepository.deleteByEmail(email)
+				.orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not exists"));;
+		return ResponseEntity.ok("User deleted");
 	}
 }

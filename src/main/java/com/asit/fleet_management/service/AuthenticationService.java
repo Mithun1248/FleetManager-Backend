@@ -3,6 +3,7 @@ package com.asit.fleet_management.service;
 import com.asit.fleet_management.dto.*;
 import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.model.User;
+import com.asit.fleet_management.model.UserDetail;
 import com.asit.fleet_management.repository.UserRepository;
 import com.asit.fleet_management.security.JwtService;
 import com.asit.fleet_management.security.Role;

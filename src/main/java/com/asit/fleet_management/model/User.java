@@ -32,7 +32,7 @@ public class User implements UserDetails {
 	@Convert(converter = EnumConvertor.class)
 	private List<Role> roles;
 
-	@OneToOne(mappedBy = "user")
+	@OneToOne(mappedBy = "user",cascade = CascadeType.REMOVE)
 	private UserDetail userDetail;
 
 	@Override

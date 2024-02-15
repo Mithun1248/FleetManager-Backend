@@ -35,7 +35,13 @@ public class UserDetailService {
         userDetail.setProfileImage(image);
         userDetailRepo.save(userDetail);
 
-        return new UserDetailDto(userDetail);
+        return UserDetailDto.builder()
+                .address(userDetail.getAddress())
+                .phNo(userDetail.getPhNo())
+                .firstName(userDetail.getUser().getFirstName())
+                .lastName(userDetail.getUser().getLastName())
+                .email(userDetail.getUser().getEmail())
+                .build();
     }
 
     public byte[] getProfileImage(String email) {
@@ -54,6 +60,12 @@ public class UserDetailService {
         user.getUser().setFirstName(userDetail.getFirstName());
         user.getUser().setLastName(userDetail.getLastName());
         userDetailRepo.save(user);
-        return new UserDetailDto(user);
+        return UserDetailDto.builder()
+                .address(user.getAddress())
+                .phNo(user.getPhNo())
+                .firstName(user.getUser().getFirstName())
+                .lastName(user.getUser().getLastName())
+                .email(user.getUser().getEmail())
+                .build();
     }
 }

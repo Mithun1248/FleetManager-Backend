@@ -29,7 +29,7 @@ public class UserDetailsController {
                 .ok(userDetailService.getProfileImage(email));
     }
 
-    @PostMapping(value = "/updateUser")
+    @PostMapping(value = "/update")
     public ResponseEntity<UserDetailDto> updateUserDetails(@RequestBody UserDetailDto userDetailDto){
         return ResponseEntity.ok(userDetailService.updateUserDetails(userDetailDto));
     }
