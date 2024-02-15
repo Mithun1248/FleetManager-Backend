@@ -3,7 +3,6 @@ package com.asit.fleet_management.service;
 import com.asit.fleet_management.dto.*;
 import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.model.User;
-import com.asit.fleet_management.model.UserDetail;
 import com.asit.fleet_management.repository.UserRepository;
 import com.asit.fleet_management.security.JwtService;
 import com.asit.fleet_management.security.Role;
@@ -17,7 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
-import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -33,7 +32,7 @@ public class AuthenticationService {
 		user.setEmail(request.getEmail());
 		user.setFirstName(request.getFirstName());
 		user.setLastName(request.getLastName());
-		user.setRoles(List.of(Role.USER));
+		user.setRoles(Set.of(Role.USER));
 		user.setPassword(passwordEncoder.encode(request.getPassword()));
 		User savedUser = null;
 		try {
