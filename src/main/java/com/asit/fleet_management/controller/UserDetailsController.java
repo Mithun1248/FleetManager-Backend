@@ -2,6 +2,7 @@ package com.asit.fleet_management.controller;
 
 import com.asit.fleet_management.dto.UserDetailDto;
 import com.asit.fleet_management.service.UserDetailService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/api/v1/profile")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "JwtSecurity")
 public class UserDetailsController {
 
     private final UserDetailService userDetailService;
@@ -25,6 +27,18 @@ public class UserDetailsController {
 
     @GetMapping(value = "/image",produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> getProfile(@RequestParam String email){
-        return ResponseEntity.ok(userDetailService.getProfileImage(email));
+        return ResponseEntity
+                .ok(userDetailService.getProfileImage(email));
+    }
+
+    @PostMapping(value = "/update")
+    public ResponseEntity<UserDetailDto> updateUserDetails(@RequestBody UserDetailDto userDetailDto){
+        return ResponseEntity.ok(userDetailService.updateUserDetails(userDetailDto));
+    }
+
+    @GetMapping(value = "/user")
+    public ResponseEntity<UserDetailDto> getUserDetail(@RequestParam String email){
+        UserDetailDto user = userDetailService.getUserDetails(email);
+        return ResponseEntity.ok(user);
     }
 }

@@ -2,7 +2,6 @@ package com.asit.fleet_management.service;
 
 import com.asit.fleet_management.dto.UserDetailDto;
 import com.asit.fleet_management.exception.AuthenticationException;
-import com.asit.fleet_management.model.User;
 import com.asit.fleet_management.model.UserDetail;
 import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
@@ -23,18 +22,18 @@ public class UserDetailService {
 
     public UserDetailDto updateProfile(MultipartFile file,String email) throws IOException {
         byte[] image = file.getBytes();
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
         UserDetail userDetail = userDetailRepo.findByUser(email)
-                .orElseGet(() -> {
-                    UserDetail userDetail1 = new UserDetail();
-                    userDetail1.setProfileImage(image);
-                    userDetail1.setUser(user);
-                    return userDetailRepo.save(userDetail1);
-                });
+                .orElseThrow(() -> new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
         userDetail.setProfileImage(image);
+        userDetailRepo.save(userDetail);
 
-        return new UserDetailDto(userDetail);
+        return UserDetailDto.builder()
+                .address(userDetail.getAddress())
+                .phNo(userDetail.getPhNo())
+                .firstName(userDetail.getUser().getFirstName())
+                .lastName(userDetail.getUser().getLastName())
+                .email(userDetail.getUser().getEmail())
+                .build();
     }
 
     public byte[] getProfileImage(String email) {
@@ -42,5 +41,36 @@ public class UserDetailService {
                 .orElseThrow(()-> new AuthenticationException(HttpStatus.NO_CONTENT
                 ,"User details doesn't exists"));
         return userDetail.getProfileImage();
+    }
+
+    public UserDetailDto updateUserDetails(UserDetailDto userDetail) {
+        UserDetail user = userDetailRepo.findByUser(userDetail.getEmail())
+                .orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
+        user.setAddress(userDetail.getAddress());
+        user.setPhNo(userDetail.getPhNo());
+        user.getUser().setEmail(userDetail.getEmail());
+        user.getUser().setFirstName(userDetail.getFirstName());
+        user.getUser().setLastName(userDetail.getLastName());
+        userDetailRepo.save(user);
+        return UserDetailDto.builder()
+                .address(user.getAddress())
+                .phNo(user.getPhNo())
+                .firstName(user.getUser().getFirstName())
+                .lastName(user.getUser().getLastName())
+                .email(user.getUser().getEmail())
+                .build();
+    }
+
+    public UserDetailDto getUserDetails(String email){
+        UserDetail user = userDetailRepo.findByUser(email)
+                .orElseThrow( () ->
+                        new AuthenticationException(HttpStatus.BAD_REQUEST,"User doesn't exists"));
+        return UserDetailDto.builder()
+                .address(user.getAddress())
+                .phNo(user.getPhNo())
+                .firstName(user.getUser().getFirstName())
+                .lastName(user.getUser().getLastName())
+                .email(user.getUser().getEmail())
+                .build();
     }
 }

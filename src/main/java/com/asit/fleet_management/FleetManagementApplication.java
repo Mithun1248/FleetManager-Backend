@@ -1,8 +1,8 @@
 package com.asit.fleet_management;
 
-import com.asit.fleet_management.security.Role;
 import com.asit.fleet_management.model.User;
 import com.asit.fleet_management.repository.UserRepository;
+import com.asit.fleet_management.security.Role;
 import com.asit.fleet_management.util.AuthUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -13,6 +13,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.List;
+import java.util.Set;
 
 @SpringBootApplication
 @EnableScheduling
@@ -40,9 +41,10 @@ public class FleetManagementApplication implements CommandLineRunner {
 			admin.setFirstName("admin");
 			admin.setLastName("admin");
 			admin.setEmail("admin@gmail.com");
-			admin.setRoles(List.of(Role.ADMIN));
+			admin.setRoles(Set.of(Role.ADMIN));
 			admin.setPassword(new BCryptPasswordEncoder().encode("admin"));
 			userRepository.save(admin);
 		}
+
 	}
 }

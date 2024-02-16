@@ -19,7 +19,7 @@ public class UserDetail {
     @Column(columnDefinition = "Longblob")
     private byte[] profileImage;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
 }

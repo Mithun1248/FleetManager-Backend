@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Entity
@@ -30,9 +31,9 @@ public class User implements UserDetails {
 	private String password;
 
 	@Convert(converter = EnumConvertor.class)
-	private List<Role> roles;
+	private Set<Role> roles;
 
-	@OneToOne(mappedBy = "user")
+	@OneToOne(mappedBy = "user",cascade = CascadeType.REMOVE)
 	private UserDetail userDetail;
 
 	@Override

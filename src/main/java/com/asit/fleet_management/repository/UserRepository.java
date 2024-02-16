@@ -10,5 +10,7 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Integer> {
 	Optional<User> findByEmail(String username);
 
+	Integer deleteByEmail(String email);
+
 	Optional<User> findByEmailAndPassword(String username,String password);
 }
