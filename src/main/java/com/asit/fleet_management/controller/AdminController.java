@@ -25,9 +25,8 @@ public class AdminController {
 	@DeleteMapping("/user")
 	@Transactional
 	public ResponseEntity<String> deleteUser(@RequestParam String email){
-		userRepository.deleteByEmail(email)
-				.orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not exists"));
-		return ResponseEntity.ok("User deleted");
+		Integer user = userRepository.deleteByEmail(email);
+		return ResponseEntity.ok(user==1?"User deleted":"User not exist!");
 	}
 
 	@PutMapping("/role/add")
