@@ -3,6 +3,8 @@ package com.asit.fleet_management.service;
 import com.asit.fleet_management.dto.*;
 import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.model.User;
+import com.asit.fleet_management.model.UserDetail;
+import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
 import com.asit.fleet_management.security.JwtService;
 import com.asit.fleet_management.security.Role;
@@ -26,6 +28,7 @@ public class AuthenticationService {
 	private final PasswordEncoder passwordEncoder;
 	private final AuthenticationManager authenticationManager;
 	private final JwtService jwtService;
+	private final UserDetailRepo userDetailRepo;
 
 	public SignUpResponse signUp(SignUpRequest request) {
 		User user = new User();
@@ -34,16 +37,20 @@ public class AuthenticationService {
 		user.setLastName(request.getLastName());
 		user.setRoles(Set.of(Role.USER));
 		user.setPassword(passwordEncoder.encode(request.getPassword()));
-		User savedUser = null;
+		UserDetail savedUser = null;
 		try {
-			savedUser = userRepository.save(user);
+			UserDetail userDetail = new UserDetail();
+			userRepository.save(user);
+			userDetail.setUser(user);
+
+			savedUser = userDetailRepo.save(userDetail);
 		}
 		catch (DataIntegrityViolationException ex){
 			if(ex.getMessage().contains("Duplicate"))
 				throw new AuthenticationException(HttpStatus.CONFLICT,"Duplicate email "+user.getEmail());
 		}
-		return SignUpResponse.builder().email(savedUser.getEmail())
-				.name(savedUser.getFirstName()).build();
+		return SignUpResponse.builder().email(savedUser.getUser().getEmail())
+				.name(savedUser.getUser().getFirstName()).build();
 	}
 
 	public JwtAuthenticationResponse signIn(SignInRequest request) {

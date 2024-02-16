@@ -33,4 +33,10 @@ public class UserDetailsController {
     public ResponseEntity<UserDetailDto> updateUserDetails(@RequestBody UserDetailDto userDetailDto){
         return ResponseEntity.ok(userDetailService.updateUserDetails(userDetailDto));
     }
+
+    @GetMapping(value = "/user")
+    public ResponseEntity<UserDetailDto> getUserDetail(@RequestParam String email){
+        UserDetailDto user = userDetailService.getUserDetails(email);
+        return ResponseEntity.ok(user);
+    }
 }
