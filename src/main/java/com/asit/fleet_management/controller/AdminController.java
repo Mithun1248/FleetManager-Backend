@@ -33,7 +33,7 @@ public class AdminController {
 	public ResponseEntity<String> updateRole(@RequestParam String email,@RequestParam String role){
 		User user = userRepository.findByEmail(email)
 				.orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not exists"));
-		user.getRoles().add(Role.valueOf(role));
+		user.getRoles().add(Role.valueOf(role.toUpperCase()));
 		userRepository.save(user);
 		return ResponseEntity.ok("User role updated!");
 	}
