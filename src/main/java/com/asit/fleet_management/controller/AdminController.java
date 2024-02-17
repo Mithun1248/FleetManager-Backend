@@ -1,8 +1,8 @@
 package com.asit.fleet_management.controller;
 
+import com.asit.fleet_management.dto.UserDetailDto;
 import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.model.User;
-import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
 import com.asit.fleet_management.security.Role;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
@@ -19,8 +21,6 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
 	private final UserRepository userRepository;
-
-	private final UserDetailRepo userDetailRepo;
 
 	@DeleteMapping("/user")
 	@Transactional
@@ -36,5 +36,13 @@ public class AdminController {
 		user.getRoles().add(Role.valueOf(role.toUpperCase()));
 		userRepository.save(user);
 		return ResponseEntity.ok("User role updated!");
+	}
+
+	@GetMapping("/users")
+	public List<UserDetailDto> getUserList(){
+		return userRepository.findAll()
+				.stream()
+				.map(UserDetailDto::getUserDetailFromUser)
+				.toList();
 	}
 }

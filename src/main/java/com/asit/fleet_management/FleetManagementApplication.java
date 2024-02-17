@@ -35,8 +35,8 @@ public class FleetManagementApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		List<User> users = userRepository.findAll();
-		if(users.isEmpty()) {
+		String users = userRepository.findAllWithUserDetail();
+		if(users==null) {
 			User admin = new User();
 			admin.setFirstName("admin");
 			admin.setLastName("admin");
