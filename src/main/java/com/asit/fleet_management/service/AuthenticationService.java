@@ -14,6 +14,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -54,9 +55,8 @@ public class AuthenticationService {
 	}
 
 	public JwtAuthenticationResponse signIn(SignInRequest request) {
-		authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
-		var user = userRepository.findByEmail(request.getEmail())
-				.orElseThrow(() -> new AuthenticationException(HttpStatus.UNAUTHORIZED,"Invalid email or password"));
+		Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+		var user = (User) auth.getPrincipal();
 		var jwt = jwtService.generateToken(user);
 		var refreshToken = jwtService.generateRefreshToken(new HashMap<>(), user);
 		JwtAuthenticationResponse jwtAuthenticationResponse = new JwtAuthenticationResponse();
