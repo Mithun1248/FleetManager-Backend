@@ -1,6 +1,5 @@
-package com.asit.fleet_management;
+package com.asit.fleet_management.controller;
 
-import com.asit.fleet_management.controller.AuthenticationController;
 import com.asit.fleet_management.dto.*;
 import com.asit.fleet_management.exception.AuthenticationException;
 import com.asit.fleet_management.service.AuthenticationService;
