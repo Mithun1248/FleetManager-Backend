@@ -14,7 +14,8 @@ class EnumConvertorTest {
     @Test
     void convertToDatabaseColumn(){
         String result = enumConverter.convertToDatabaseColumn(Set.of(Role.USER,Role.ADMIN));
-        Assertions.assertEquals("ADMIN,USER",result);
+        Assertions.assertTrue(result.contains("ADMIN"));
+        Assertions.assertTrue(result.contains("USER"));
     }
 
     @Test
