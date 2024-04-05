@@ -53,6 +53,10 @@ class UserDetailServiceTest {
         Mockito.verify(userDetailRepo,Mockito.times(1)).findByUser(anyString());
         Assertions.assertEquals(userDetail.getUser().getEmail(),response.getEmail());
         Assertions.assertEquals(userDetail.getPhNo(),response.getPhNo());
+        MockMultipartFile file1 = new MockMultipartFile("file","image.jpg","application/json","Image file!".getBytes());;
+        AuthenticationException exception = Assertions.assertThrows(AuthenticationException.class,
+                ()->userDetailService.updateProfile(file1,email));
+        Assertions.assertEquals(HttpStatus.valueOf(422),exception.getHttpCode());
     }
 
     @Test
