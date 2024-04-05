@@ -21,6 +21,10 @@ public class UserDetailService {
     private final UserRepository userRepository;
 
     public UserDetailDto updateProfile(MultipartFile file,String email) throws IOException {
+        if(file.isEmpty() || !file.getContentType().contains("image")){
+            throw new AuthenticationException(HttpStatus
+                    .valueOf(422),"File is empty/File format mismatch!");
+        }
         byte[] image = file.getBytes();
         UserDetail userDetail = userDetailRepo.findByUser(email)
                 .orElseThrow(() -> new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));

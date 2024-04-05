@@ -12,4 +12,9 @@ class FleetManagementApplicationTests {
 		Assertions.assertTrue(true);
 	}
 
+	@Test
+	void applicationStart(){
+		FleetManagementApplication.main(new String[]{});
+	}
+
 }

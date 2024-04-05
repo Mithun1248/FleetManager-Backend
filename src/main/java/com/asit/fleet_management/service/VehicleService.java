@@ -3,8 +3,6 @@ package com.asit.fleet_management.service;
 import com.asit.fleet_management.model.VehicleDetail;
 import com.asit.fleet_management.repository.VehicleRepo;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 @Service
