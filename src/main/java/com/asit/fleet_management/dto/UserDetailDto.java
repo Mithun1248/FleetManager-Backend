@@ -14,8 +14,10 @@ public class UserDetailDto {
     private String email;
     private String firstName;
     private String lastName;
-    private String address;
-    private String phNo;
+    private String gender;
+    private int age;
+    private String location;
+    private String contact;
     private Set<Role> roles;
 
     public static UserDetailDto getUserDetailFromUser(User user){
@@ -23,8 +25,10 @@ public class UserDetailDto {
                 .id(user.getId())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
-                .address(user.getUserDetail().getAddress())
-                .phNo(user.getUserDetail().getPhNo())
+                .gender(user.getUserDetail().getGender())
+                .age(user.getUserDetail().getAge())
+                .location(user.getUserDetail().getAddress())
+                .contact(user.getUserDetail().getContact())
                 .email(user.getEmail())
                 .roles(user.getRoles())
                 .build();

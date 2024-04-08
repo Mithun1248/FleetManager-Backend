@@ -32,8 +32,8 @@ public class UserDetailService {
         userDetailRepo.save(userDetail);
 
         return UserDetailDto.builder()
-                .address(userDetail.getAddress())
-                .phNo(userDetail.getPhNo())
+                .location(userDetail.getAddress())
+                .contact(userDetail.getContact())
                 .firstName(userDetail.getUser().getFirstName())
                 .lastName(userDetail.getUser().getLastName())
                 .email(userDetail.getUser().getEmail())
@@ -50,15 +50,15 @@ public class UserDetailService {
     public UserDetailDto updateUserDetails(UserDetailDto userDetail) {
         UserDetail user = userDetailRepo.findByUser(userDetail.getEmail())
                 .orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
-        user.setAddress(userDetail.getAddress());
-        user.setPhNo(userDetail.getPhNo());
+        user.setAddress(userDetail.getLocation());
+        user.setContact(userDetail.getContact());
         user.getUser().setEmail(userDetail.getEmail());
         user.getUser().setFirstName(userDetail.getFirstName());
         user.getUser().setLastName(userDetail.getLastName());
         userDetailRepo.save(user);
         return UserDetailDto.builder()
-                .address(user.getAddress())
-                .phNo(user.getPhNo())
+                .location(user.getAddress())
+                .contact(user.getContact())
                 .firstName(user.getUser().getFirstName())
                 .lastName(user.getUser().getLastName())
                 .email(user.getUser().getEmail())
@@ -66,12 +66,13 @@ public class UserDetailService {
     }
 
     public UserDetailDto getUserDetails(String email){
+//        userDetailRepo.findByAddress();
         UserDetail user = userDetailRepo.findByUser(email)
                 .orElseThrow( () ->
                         new AuthenticationException(HttpStatus.BAD_REQUEST,"User doesn't exists"));
         return UserDetailDto.builder()
-                .address(user.getAddress())
-                .phNo(user.getPhNo())
+                .location(user.getAddress())
+                .contact(user.getContact())
                 .firstName(user.getUser().getFirstName())
                 .lastName(user.getUser().getLastName())
                 .email(user.getUser().getEmail())
