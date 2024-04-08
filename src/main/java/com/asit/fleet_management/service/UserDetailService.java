@@ -2,6 +2,7 @@ package com.asit.fleet_management.service;
 
 import com.asit.fleet_management.dto.UserDetailDto;
 import com.asit.fleet_management.exception.AuthenticationException;
+import com.asit.fleet_management.exception.UserNotFoundException;
 import com.asit.fleet_management.model.UserDetail;
 import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
@@ -27,7 +28,7 @@ public class UserDetailService {
         }
         byte[] image = file.getBytes();
         UserDetail userDetail = userDetailRepo.findByUser(email)
-                .orElseThrow(() -> new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
+                .orElseThrow(() -> new UserNotFoundException(HttpStatus.BAD_REQUEST,"User not present"));
         userDetail.setProfileImage(image);
         userDetailRepo.save(userDetail);
 
@@ -42,14 +43,14 @@ public class UserDetailService {
 
     public byte[] getProfileImage(String email) {
         UserDetail userDetail = userDetailRepo.findByUser(email)
-                .orElseThrow(()-> new AuthenticationException(HttpStatus.NO_CONTENT
+                .orElseThrow(()-> new UserNotFoundException(HttpStatus.NO_CONTENT
                 ,"User details doesn't exists"));
         return userDetail.getProfileImage();
     }
 
     public UserDetailDto updateUserDetails(UserDetailDto userDetail) {
         UserDetail user = userDetailRepo.findByUser(userDetail.getEmail())
-                .orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
+                .orElseThrow(()->new UserNotFoundException(HttpStatus.BAD_REQUEST,"User not present"));
         user.setAddress(userDetail.getAddress());
         user.setPhNo(userDetail.getPhNo());
         user.getUser().setEmail(userDetail.getEmail());
@@ -68,7 +69,7 @@ public class UserDetailService {
     public UserDetailDto getUserDetails(String email){
         UserDetail user = userDetailRepo.findByUser(email)
                 .orElseThrow( () ->
-                        new AuthenticationException(HttpStatus.BAD_REQUEST,"User doesn't exists"));
+                        new UserNotFoundException(HttpStatus.BAD_REQUEST,"User doesn't exists"));
         return UserDetailDto.builder()
                 .address(user.getAddress())
                 .phNo(user.getPhNo())
