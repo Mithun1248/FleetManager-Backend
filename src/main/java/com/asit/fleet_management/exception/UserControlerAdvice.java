@@ -39,4 +39,9 @@ public class UserControlerAdvice {
     public ResponseEntity<String> jwtExpired(ExpiredJwtException ex){
         return ResponseEntity.status(403).body("Jwt token expired!");
     }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<String> notFound(NotFoundException ex){
+        return ResponseEntity.status(ex.getHttpCode()).body(ex.getMessage());
+    }
 }

@@ -2,6 +2,7 @@ package com.asit.fleet_management.service;
 
 import com.asit.fleet_management.dto.UserDetailDto;
 import com.asit.fleet_management.exception.AuthenticationException;
+import com.asit.fleet_management.exception.NotFoundException;
 import com.asit.fleet_management.model.UserDetail;
 import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
@@ -38,6 +39,9 @@ public class UserDetailService {
         UserDetail userDetail = userDetailRepo.findByUser(email)
                 .orElseThrow(()-> new AuthenticationException(HttpStatus.NO_CONTENT
                 ,"User details doesn't exists"));
+        if(userDetail.getProfileImage()==null){
+            throw new NotFoundException(HttpStatus.NOT_FOUND, "image not exist");
+        }
         return userDetail.getProfileImage();
     }
 
