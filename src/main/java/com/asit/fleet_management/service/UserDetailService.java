@@ -6,6 +6,7 @@ import com.asit.fleet_management.model.UserDetail;
 import com.asit.fleet_management.repository.UserDetailRepo;
 import com.asit.fleet_management.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class UserDetailService {
 
@@ -29,15 +31,7 @@ public class UserDetailService {
         UserDetail userDetail = userDetailRepo.findByUser(email)
                 .orElseThrow(() -> new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
         userDetail.setProfileImage(image);
-        userDetailRepo.save(userDetail);
-
-        return UserDetailDto.builder()
-                .location(userDetail.getAddress())
-                .contact(userDetail.getContact())
-                .firstName(userDetail.getUser().getFirstName())
-                .lastName(userDetail.getUser().getLastName())
-                .email(userDetail.getUser().getEmail())
-                .build();
+        return UserDetailDto.convertDbToDto(userDetailRepo.save(userDetail));
     }
 
     public byte[] getProfileImage(String email) {
@@ -48,34 +42,22 @@ public class UserDetailService {
     }
 
     public UserDetailDto updateUserDetails(UserDetailDto userDetail) {
+        log.info("user detail {}", userDetail);
         UserDetail user = userDetailRepo.findByUser(userDetail.getEmail())
                 .orElseThrow(()->new AuthenticationException(HttpStatus.BAD_REQUEST,"User not present"));
         user.setAddress(userDetail.getLocation());
         user.setContact(userDetail.getContact());
-        user.getUser().setEmail(userDetail.getEmail());
+        user.setAge(userDetail.getAge());
+        user.setGender(userDetail.getGender());
         user.getUser().setFirstName(userDetail.getFirstName());
         user.getUser().setLastName(userDetail.getLastName());
-        userDetailRepo.save(user);
-        return UserDetailDto.builder()
-                .location(user.getAddress())
-                .contact(user.getContact())
-                .firstName(user.getUser().getFirstName())
-                .lastName(user.getUser().getLastName())
-                .email(user.getUser().getEmail())
-                .build();
+        return UserDetailDto.convertDbToDto(userDetailRepo.save(user));
     }
 
     public UserDetailDto getUserDetails(String email){
-//        userDetailRepo.findByAddress();
         UserDetail user = userDetailRepo.findByUser(email)
                 .orElseThrow( () ->
                         new AuthenticationException(HttpStatus.BAD_REQUEST,"User doesn't exists"));
-        return UserDetailDto.builder()
-                .location(user.getAddress())
-                .contact(user.getContact())
-                .firstName(user.getUser().getFirstName())
-                .lastName(user.getUser().getLastName())
-                .email(user.getUser().getEmail())
-                .build();
+        return UserDetailDto.convertDbToDto(user);
     }
 }
