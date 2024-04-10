@@ -10,11 +10,13 @@ public class UserDetail {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    private String gender;
+    private Integer age;
 
     private String address;
 
     @Column(unique = true)
-    private String phNo;
+    private String contact;
 
     @Column(columnDefinition = "Longblob")
     private byte[] profileImage;
