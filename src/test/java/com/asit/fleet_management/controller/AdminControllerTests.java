@@ -88,7 +88,12 @@ class AdminControllerTests {
         User user = new User();
         user.setEmail("test@gmail.com");
         user.setFirstName("Tester");
-        user.setUserDetail(new UserDetail());
+        UserDetail userDetail = new UserDetail();
+        userDetail.setAge(10);
+        userDetail.setGender("Female");
+        userDetail.setAddress("Bangalore");
+        userDetail.setContact("12345");
+        user.setUserDetail(userDetail);
         when(userRepository.findAll()).thenReturn(Collections.singletonList(user));
         List<UserDetailDto> response = adminController.getUserList();
         assertEquals(1,response.size());

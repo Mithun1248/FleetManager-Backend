@@ -21,12 +21,6 @@ public class UserControlerAdvice {
                 .body(ex.getMessage());
     }
 
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<String> userNotFound(UserNotFoundException ex){
-        return ResponseEntity.status(ex.getHttpCode())
-                .body(ex.getMessage());
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<List<String>> validationFailed(MethodArgumentNotValidException ex){
         List<String> errorMessages = ex.getFieldErrors().stream()
