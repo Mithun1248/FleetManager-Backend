@@ -27,6 +27,7 @@ public class SecurityConfig {
 												   JwtAuthFilter jwtAuthFilter) throws Exception {
 		return http.csrf(AbstractHttpConfigurer::disable)
 				.authorizeHttpRequests(request -> request
+						.requestMatchers("/api/v1/trip/**").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasAnyAuthority(Role.ADMIN.name())
 						.requestMatchers("/api/v1/user/**").hasAnyAuthority(Role.USER.name())
 						.requestMatchers("/api/v1/profile/**").hasAnyAuthority(Role.ADMIN.name(),Role.USER.name())
