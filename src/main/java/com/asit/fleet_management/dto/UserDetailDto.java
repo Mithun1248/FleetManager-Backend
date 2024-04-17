@@ -11,19 +11,17 @@ import java.util.Set;
 @Data
 @Builder
 public class UserDetailDto {
-    private int id;
     private String email;
     private String firstName;
     private String lastName;
     private String gender;
-    private int age;
+    private Integer age;
     private String location;
     private String contact;
     private Set<Role> roles;
 
     public static UserDetailDto getUserDetailFromUser(User user){
         return UserDetailDto.builder()
-                .id(user.getId())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .gender(user.getUserDetail().getGender())
