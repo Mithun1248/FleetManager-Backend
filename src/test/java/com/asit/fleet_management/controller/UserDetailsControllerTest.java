@@ -36,7 +36,7 @@ class UserDetailsControllerTest {
                 "image/jpeg", "Image file!".getBytes());
         String email = "test@gmail.com";
         UserDetailDto userDetailDto = UserDetailDto.builder()
-                        .address("Bangalore").build();
+                .location("Bangalore").build();
         Mockito.when(userDetailService.updateProfile(mockFile,email)).thenReturn(userDetailDto);
         ResponseEntity<UserDetailDto> response = userDetailsController.saveImage(mockFile,email);
         Assertions.assertEquals(ResponseEntity.ok(userDetailDto),response);

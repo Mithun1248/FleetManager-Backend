@@ -40,8 +40,10 @@ class UserDetailServiceTest {
         UserDetail userDetail = new UserDetail();
         User user = new User();
         userDetail.setAddress("Bangalore");
-        userDetail.setPhNo("Number");
+        userDetail.setContact("Number");
         userDetail.setUser(user);
+        userDetail.setGender("Female");
+        userDetail.setAge(11);
         user.setEmail(email);
         user.setFirstName("Tester");
         user.setLastName("T");
@@ -52,7 +54,7 @@ class UserDetailServiceTest {
         Mockito.verify(userDetailRepo,Mockito.times(1)).save(any(UserDetail.class));
         Mockito.verify(userDetailRepo,Mockito.times(1)).findByUser(anyString());
         Assertions.assertEquals(userDetail.getUser().getEmail(),response.getEmail());
-        Assertions.assertEquals(userDetail.getPhNo(),response.getPhNo());
+        Assertions.assertEquals(userDetail.getContact(),response.getContact());
         MockMultipartFile file1 = new MockMultipartFile("file","image.jpg","application/json","Image file!".getBytes());;
         AuthenticationException exception = Assertions.assertThrows(AuthenticationException.class,
                 ()->userDetailService.updateProfile(file1,email));
@@ -80,9 +82,10 @@ class UserDetailServiceTest {
         String email = "test@gmail.com";
         UserDetail userDetail = new UserDetail();
         User user = new User();
+        user.setEmail(email);
         userDetail.setUser(user);
         UserDetailDto request = UserDetailDto.builder()
-                        .address("Bangalore").phNo("12345").email(email).firstName("Tester")
+                        .location("Bangalore").contact("12345").email(email).firstName("Tester")
                 .lastName("T").build();
         Mockito.when(userDetailRepo.findByUser(anyString())).thenReturn(Optional.of(userDetail));
         Mockito.when(userDetailRepo.save(any(UserDetail.class))).thenReturn(userDetail);
@@ -100,8 +103,10 @@ class UserDetailServiceTest {
         UserDetail userDetail = new UserDetail();
         User user = new User();
         userDetail.setAddress("bangalore");
-        userDetail.setPhNo("12345");
+        userDetail.setContact("12345");
         userDetail.setUser(user);
+        userDetail.setAge(20);
+        userDetail.setGender("Male");
         user.setEmail("test@gmail.com");
         user.setFirstName("Tester");
         user.setLastName("T");
