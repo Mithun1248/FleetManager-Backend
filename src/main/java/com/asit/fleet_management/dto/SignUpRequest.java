@@ -16,8 +16,8 @@ public class SignUpRequest {
 			,message = "Must match email pattern")
 	private String email;
 
-//	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[#$@!%&*?])[A-Za-z\\d#$@!%&*?]{8,}$"
-//			,message = "Must match password pattern")
+	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[#$@!%&*?])[A-Za-z\\d#$@!%&*?]{8,}$"
+			,message = "Must match password pattern")
 	@NotBlank(message = "Password is mandatory")
 	private String password;
 }
